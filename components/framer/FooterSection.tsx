@@ -250,30 +250,33 @@ export default function FooterSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-20">
           {[
             {
-              name: "Иван",
-              role: "Дизайн & Визия",
-              desc: "Отговаря за цялостния визуален език — от архитектурата на сайта до най-малкия детайл в интерфейса.",
-              accent: "#3B7AE8",
-            },
-            {
-              name: "Димитър",
+              name: "Мартин",
               role: "Разработка & Технология",
               desc: "Превръща дизайна в работещ код — бърз, чист и оптимизиран за всяко устройство.",
-              accent: "#3B7AE8",
+              accent: "#4F8EF7",
+              photo: "/martin.png",
+            },
+            {
+              name: "Слави",
+              role: "Дизайн & Визия",
+              desc: "Отговаря за цялостния визуален език — от архитектурата на сайта до най-малкия детайл в интерфейса.",
+              accent: "#4F8EF7",
+              photo: "/dimitar.png",
             },
           ].map((person, i) => (
-            <div key={i} className="rounded-2xl p-8 flex flex-col gap-4"
+            <div key={i} className="rounded-2xl p-6 flex items-center gap-5"
               style={{ background: "rgba(240,244,255,0.05)", border: "1px solid rgba(240,244,255,0.1)" }}>
-              {/* Avatar placeholder */}
-              <div className="w-14 h-14 rounded-full flex items-center justify-center text-xl font-bold text-[#F0F4FF]"
-                style={{ background: `linear-gradient(135deg, ${person.accent}40, ${person.accent}20)`, border: `1px solid ${person.accent}40` }}>
-                {person.name[0]}
-              </div>
+              <img
+                src={person.photo}
+                alt={person.name}
+                className="w-16 h-16 rounded-full object-cover object-top flex-shrink-0"
+                style={{ border: `2px solid ${person.accent}40` }}
+              />
               <div>
                 <p className="text-[#F0F4FF] font-bold text-lg">{person.name}</p>
-                <p className="text-sm font-medium" style={{ color: person.accent }}>{person.role}</p>
+                <p className="text-sm font-medium mb-2" style={{ color: person.accent }}>{person.role}</p>
+                <p className="text-[#F0F4FF]/40 text-sm leading-relaxed">{person.desc}</p>
               </div>
-              <p className="text-[#F0F4FF]/40 text-sm leading-relaxed">{person.desc}</p>
             </div>
           ))}
         </div>
