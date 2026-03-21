@@ -30,8 +30,17 @@ export default function OrderModal({ pkg, onClose }: Props) {
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSending(true);
+    await fetch("/api/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...form, pkg }),
+    });
+    setSending(false);
     alert("Получихме вашата заявка! Ще се свържем скоро.");
     onClose();
   };
@@ -127,10 +136,11 @@ export default function OrderModal({ pkg, onClose }: Props) {
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98]"
+                  disabled={sending}
+                  className="w-full py-3 rounded-full text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
                   style={{ background: "linear-gradient(135deg, #3B7AE8, #3B7AE8)" }}
                 >
-                  Изпрати заявка
+                  {sending ? "Изпращане..." : "Изпрати заявка"}
                 </button>
               </form>
             </div>
